@@ -23,10 +23,11 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SISTEM MANAJEMEN TOKO</title>
+<title>@benyoriki — Sistem Manajemen Toko</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <link rel="stylesheet" href="style.css">
@@ -34,61 +35,69 @@
 </head>
 <body>
 
-<!-- LOGIN OVERLAY -->
+<!-- ============================================
+     LOGIN OVERLAY
+     ============================================ -->
 <div id="loginOverlay" class="login-overlay">
   <div class="login-card">
+
     <div class="login-logo">
       <div class="login-logo-icon">
-  <i class="fa-solid fa-layer-group"></i>
-</div>
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
       <h2>@benyoriki</h2>
-      <p>Sistem Manajemen Toko Berbasis Website Database Realtime</p>
+      <p>Sistem Manajemen Toko · Realtime Database</p>
     </div>
+
     <div class="login-form">
       <div class="input-group">
-        <i class="fa-solid fa-envelope"></i>
-        <input id="email" type="email" placeholder="User">
+        <i class="fa-solid fa-user"></i>
+        <input id="email" type="text" placeholder="Username (admin / kasir)" autocomplete="username">
       </div>
       <div class="input-group">
         <i class="fa-solid fa-lock"></i>
-        <input id="password" type="password" placeholder="123456">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
       </div>
       <button class="btn-login" onclick="login()">
-        <span>Masuk</span>
-        <i class="fa-solid fa-arrow-right"></i>
+        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+        <span>Masuk ke Sistem</span>
       </button>
       <button class="btn-tamu" onclick="loginSebagaiTamu()">
         <i class="fa-solid fa-eye"></i> Lihat sebagai Tamu
       </button>
+      <button class="btn-secondary" onclick="toggleTheme()">
+        <i class="fa-solid fa-circle-half-stroke"></i> Ganti Tema
+      </button>
     </div>
-	<button class="btn-secondary" onclick="toggleTheme()">
-  <i class="fa-solid fa-moon"></i> Mode Gelap / Terang
-</button>
+
     <div class="login-hint">
-      <small>Admin: admin@asa.com | Kasir: kasir@asa.com</small>
+      <small>Admin: <b>admin</b> | Kasir: <b>kasir</b> · Password: <b>123456</b></small>
       <small>
         <a href="https://www.instagram.com/benyoriki/" target="_blank" class="dev-link">
           <i class="fa-brands fa-instagram"></i> Developer: @benyoriki
         </a>
       </small>
     </div>
+
   </div>
 </div>
 
-<!-- MAIN APP -->
+<!-- ============================================
+     MAIN APP
+     ============================================ -->
 <div id="appWrapper" class="app-wrapper hidden">
 
   <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
+
     <div class="sidebar-brand">
-      <div class="login-logo-icon">
-  <i class="fa-solid fa-layer-group"></i>
-</div>
+      <div class="brand-icon-wrap">
+        <i class="fa-solid fa-layer-group"></i>
+      </div>
       <div class="brand-text">
         <span class="brand-name">@benyoriki</span>
-        <span class="brand-sub">Grosir Modern Website Sistem</span>
+        <span class="brand-sub">Grosir Modern · Realtime</span>
       </div>
-	  
     </div>
 
     <div class="sidebar-user">
@@ -100,53 +109,56 @@
     </div>
 
     <nav class="sidebar-nav">
-      <a class="nav-item active" href="#" onclick="showSection('dashboard')">
+
+      <a class="nav-item active" href="#" onclick="showSection('dashboard'); return false;">
         <i class="fa-solid fa-chart-line"></i><span>Dashboard</span>
       </a>
-      <a class="nav-item" href="#" onclick="showSection('inventaris')">
+      <a class="nav-item" href="#" onclick="showSection('inventaris'); return false;">
         <i class="fa-solid fa-boxes-stacked"></i><span>Inventaris</span>
       </a>
 
       <!-- ADMIN ONLY -->
       <div class="nav-group admin-only hidden">
-        <div class="nav-group-label">ADMIN</div>
-        <a class="nav-item" href="#" onclick="showSection('inputBarang')">
-          <i class="fa-solid fa-plus-circle"></i><span>Input Barang</span>
+        <div class="nav-group-label">Administrator</div>
+        <a class="nav-item" href="#" onclick="showSection('inputBarang'); return false;">
+          <i class="fa-solid fa-circle-plus"></i><span>Input Barang</span>
         </a>
-        <a class="nav-item" href="#" onclick="showSection('histori')">
+        <a class="nav-item" href="#" onclick="showSection('histori'); return false;">
           <i class="fa-solid fa-clock-rotate-left"></i><span>Histori</span>
         </a>
-        <button class="btn-danger-sm" onclick="resetDatabase()">
-          <i class="fa-solid fa-trash"></i> Reset Database
-        </button>
+        <a class="nav-item" style="color:var(--danger-light);" href="#" onclick="resetDatabase(); return false;">
+          <i class="fa-solid fa-trash-can"></i><span>Reset Database</span>
+        </a>
       </div>
 
       <!-- KASIR ONLY -->
       <div class="nav-group kasir-only hidden">
-        <div class="nav-group-label">KASIR</div>
-        <a class="nav-item" href="#" onclick="showSection('kasir')">
+        <div class="nav-group-label">Kasir</div>
+        <a class="nav-item" href="#" onclick="showSection('kasir'); return false;">
           <i class="fa-solid fa-cash-register"></i><span>Kasir & Checkout</span>
         </a>
-        <a class="nav-item" href="#" onclick="showSection('manajemenKas')">
+        <a class="nav-item" href="#" onclick="showSection('manajemenKas'); return false;">
           <i class="fa-solid fa-wallet"></i><span>Manajemen Kas</span>
         </a>
       </div>
+
     </nav>
 
     <div class="sidebar-footer">
-	<button class="btn-secondary" onclick="toggleTheme()">
-  <i class="fa-solid fa-moon"></i> Mode Gelap / Terang
-</button>
-      <div id="jamSidebar" class="sidebar-clock"></div>
+      <button class="btn-secondary" onclick="toggleTheme()">
+        <i class="fa-solid fa-circle-half-stroke"></i> Ganti Tema
+      </button>
+      <div id="jamSidebar" class="sidebar-clock">—</div>
       <button class="btn-logout" onclick="logout()">
         <i class="fa-solid fa-right-from-bracket"></i><span>Logout</span>
       </button>
       <span class="dev-credit">
         <a href="https://www.instagram.com/benyoriki/" target="_blank">
-          <i class="fa-brands fa-instagram"></i> Web Developer Programmer by @benyoriki
+          <i class="fa-brands fa-instagram"></i> by @benyoriki
         </a>
       </span>
     </div>
+
   </aside>
 
   <!-- SIDEBAR OVERLAY (mobile) -->
@@ -164,12 +176,13 @@
   <!-- MAIN CONTENT -->
   <main class="main-content" id="mainContent">
 
-    <!-- === DASHBOARD === -->
+    <!-- ==================== DASHBOARD ==================== -->
     <section id="sec-dashboard" class="section active">
       <div class="page-header">
-        <h2>Dashboard</h2>
+        <h2><i class="fa-solid fa-chart-line" style="color:var(--primary);margin-right:10px;"></i>Dashboard</h2>
         <span id="jamHeader" class="jam-display"></span>
       </div>
+
       <div class="stats-grid">
         <div class="stat-card green">
           <div class="stat-icon"><i class="fa-solid fa-money-bill-wave"></i></div>
@@ -193,7 +206,7 @@
           </div>
         </div>
         <div class="stat-card purple">
-          <div class="stat-icon"><i class="fa-solid fa-box"></i></div>
+          <div class="stat-icon"><i class="fa-solid fa-box-open"></i></div>
           <div class="stat-info">
             <span class="stat-label">Total Produk</span>
             <span class="stat-value" id="statProduk">0</span>
@@ -201,26 +214,38 @@
         </div>
       </div>
 
-      <!-- Low Stock -->
+      <!-- Low Stock Alert -->
       <div class="card mt-16">
         <div class="card-header">
-          <h3><i class="fa-solid fa-triangle-exclamation"></i> Stok Hampir Habis</h3>
+          <h3><i class="fa-solid fa-triangle-exclamation"></i> Peringatan Stok</h3>
         </div>
         <div id="lowStockList" class="low-stock-list">
-          <p class="empty-state">Semua stok aman ✅</p>
+          <p class="empty-state">✅ Semua stok dalam kondisi aman</p>
+        </div>
+      </div>
+
+      <!-- Recent Transactions (Tamu Info) -->
+      <div class="card mt-16 tamu-only" id="tamuInfo" style="display:none;">
+        <div class="card-header">
+          <h3><i class="fa-solid fa-circle-info"></i> Info Tamu</h3>
+        </div>
+        <div style="padding:20px;color:var(--text-muted);font-size:13px;line-height:1.8;">
+          Anda masuk sebagai <b style="color:var(--text);">Tamu</b>. Anda dapat melihat inventaris dan statistik toko.<br>
+          Untuk akses penuh, silakan login sebagai <b style="color:var(--primary);">Admin</b> atau <b style="color:var(--secondary);">Kasir</b>.
         </div>
       </div>
     </section>
 
-    <!-- === INVENTARIS === -->
+    <!-- ==================== INVENTARIS ==================== -->
     <section id="sec-inventaris" class="section">
       <div class="page-header">
-        <h2>Inventaris Barang</h2>
+        <h2><i class="fa-solid fa-boxes-stacked" style="color:var(--secondary);margin-right:10px;"></i>Inventaris Barang</h2>
         <div class="search-bar">
           <i class="fa-solid fa-magnifying-glass"></i>
-          <input type="text" id="search" placeholder="Cari barang..." oninput="renderInventaris()">
+          <input type="text" id="search" placeholder="Cari nama barang..." oninput="renderInventaris()">
         </div>
       </div>
+
       <div class="card card-table">
         <div class="table-wrapper">
           <table>
@@ -247,11 +272,12 @@
       </div>
     </section>
 
-    <!-- === INPUT BARANG (ADMIN) === -->
+    <!-- ==================== INPUT BARANG (ADMIN) ==================== -->
     <section id="sec-inputBarang" class="section admin-only hidden">
       <div class="page-header">
-        <h2>Input Barang</h2>
+        <h2><i class="fa-solid fa-circle-plus" style="color:var(--primary);margin-right:10px;"></i>Input Barang</h2>
       </div>
+
       <div class="card">
         <div class="card-header">
           <h3 id="formTitle"><i class="fa-solid fa-plus"></i> Tambah Barang Baru</h3>
@@ -284,7 +310,7 @@
           <div class="form-group">
             <label>Satuan Barang</label>
             <select id="satuan">
-              <option value="">-- Pilih Satuan --</option>
+              <option value="">— Pilih Satuan —</option>
               <option value="Karton/Dus (isi 10-48 pcs)">📦 Karton/Dus (isi 10-48 pcs)</option>
               <option value="Bal (isi 10-20 pak)">🎁 Bal (isi 10-20 pak)</option>
               <option value="Pak/Pack">📫 Pak/Pack</option>
@@ -299,7 +325,7 @@
           <button class="btn-primary" id="btnTambah">
             <i class="fa-solid fa-floppy-disk"></i> Simpan Barang
           </button>
-          <button class="btn-secondary" onclick="clearForm()">
+          <button class="btn-secondary" onclick="clearForm()" style="width:auto;margin-top:0;">
             <i class="fa-solid fa-xmark"></i> Batal
           </button>
         </div>
@@ -330,36 +356,37 @@
       </div>
     </section>
 
-    <!-- === HISTORI (ADMIN) === -->
+    <!-- ==================== HISTORI (ADMIN) ==================== -->
     <section id="sec-histori" class="section admin-only hidden">
       <div class="page-header">
-        <h2>Histori Transaksi</h2>
+        <h2><i class="fa-solid fa-clock-rotate-left" style="color:var(--purple);margin-right:10px;"></i>Histori Transaksi</h2>
         <button class="btn-danger-sm" onclick="hapusHistori()">
           <i class="fa-solid fa-trash"></i> Hapus Semua
         </button>
       </div>
       <div class="card">
         <div id="historiList" class="histori-list">
-          <p class="empty-state">Belum ada histori</p>
+          <p class="empty-state">Belum ada histori transaksi</p>
         </div>
       </div>
     </section>
 
-    <!-- === KASIR (KASIR) === -->
+    <!-- ==================== KASIR ==================== -->
     <section id="sec-kasir" class="section kasir-only hidden">
       <div class="page-header">
-        <h2><i class="fa-solid fa-cash-register"></i> Kasir</h2>
+        <h2><i class="fa-solid fa-cash-register" style="color:var(--amber);margin-right:10px;"></i>Kasir & Checkout</h2>
       </div>
 
       <div class="kasir-layout">
+
         <!-- KIRI: Pilih Barang -->
         <div class="kasir-left">
           <div class="card">
             <div class="card-header">
-              <h3>Pilih Barang</h3>
+              <h3><i class="fa-solid fa-store"></i> Pilih Produk</h3>
               <div class="search-bar small">
                 <i class="fa-solid fa-magnifying-glass"></i>
-                <input type="text" id="searchKasir" placeholder="Cari..." oninput="renderPilihBarang()">
+                <input type="text" id="searchKasir" placeholder="Cari produk..." oninput="renderPilihBarang()">
               </div>
             </div>
             <div id="produkGrid" class="produk-grid"></div>
@@ -389,52 +416,56 @@
               </div>
               <div class="bayar-section">
                 <label>Uang Diterima</label>
-                <input type="number" id="uangDiterima" placeholder="0" oninput="hitungKembalian()">
+                <input type="number" id="uangDiterima" placeholder="Masukkan nominal..." oninput="hitungKembalian()">
                 <div class="kembalian-row">
                   <span>Kembalian</span>
                   <span id="kembalian" class="kembalian-val">Rp. 0</span>
                 </div>
               </div>
               <button class="btn-checkout" onclick="checkout()">
-                <i class="fa-solid fa-check-circle"></i> CHECKOUT
+                <i class="fa-solid fa-check-circle"></i> PROSES CHECKOUT
               </button>
             </div>
           </div>
         </div>
+
       </div>
     </section>
 
-    <!-- === MANAJEMEN KAS (KASIR) === -->
+    <!-- ==================== MANAJEMEN KAS ==================== -->
     <section id="sec-manajemenKas" class="section kasir-only hidden">
       <div class="page-header">
-        <h2>Manajemen Kas</h2>
+        <h2><i class="fa-solid fa-wallet" style="color:var(--amber);margin-right:10px;"></i>Manajemen Kas</h2>
       </div>
+
       <div class="kas-layout">
         <div class="card">
           <div class="card-header">
-            <h3>Saldo Kas Saat Ini</h3>
+            <h3><i class="fa-solid fa-vault"></i> Saldo Kas</h3>
           </div>
           <div class="kas-balance" id="kasBalance">Rp. 0</div>
-          <div class="form-grid">
+          <div class="form-grid" style="grid-template-columns:1fr;">
             <div class="form-group">
               <label>Jumlah</label>
-              <input id="kasInput" type="number" placeholder="Masukkan jumlah">
+              <input id="kasInput" type="number" placeholder="Masukkan jumlah...">
             </div>
             <div class="form-group">
-              <label>Tipe</label>
+              <label>Tipe Transaksi</label>
               <select id="tipeKas">
                 <option value="masuk">💰 Kas Masuk (+)</option>
-                <option value="keluar">💸 Kas Keluar (-)</option>
+                <option value="keluar">💸 Kas Keluar (−)</option>
               </select>
             </div>
             <div class="form-group">
               <label>Keterangan</label>
-              <input id="keterKas" placeholder="Contoh: Modal awal">
+              <input id="keterKas" placeholder="Contoh: Modal awal / Beli barang...">
             </div>
           </div>
-          <button class="btn-primary" id="btnKas">
-            <i class="fa-solid fa-paper-plane"></i> Update Kas
-          </button>
+          <div class="form-actions">
+            <button class="btn-primary" id="btnKas">
+              <i class="fa-solid fa-paper-plane"></i> Update Kas
+            </button>
+          </div>
         </div>
 
         <div class="card">
@@ -451,21 +482,23 @@
   </main>
 </div>
 
-<!-- NOTA MODAL -->
+<!-- ============================================
+     NOTA MODAL
+     ============================================ -->
 <div id="notaModal" class="nota-modal hidden">
   <div class="nota-backdrop" onclick="tutupNota()"></div>
   <div class="nota-container">
     <div id="notaContent" class="nota-print">
-      <!-- Nota diisi JS -->
+      <!-- Diisi JS -->
     </div>
     <div class="nota-actions">
       <button class="btn-print" onclick="printNota()">
         <i class="fa-solid fa-print"></i> Print Struk
       </button>
       <button class="btn-download" onclick="downloadNota()">
-        <i class="fa-solid fa-download"></i> Download (JPG)
+        <i class="fa-solid fa-download"></i> Simpan JPG
       </button>
-      <button class="btn-secondary" onclick="tutupNota()">
+      <button class="btn-secondary" onclick="tutupNota()" style="width:auto;margin-top:0;">
         <i class="fa-solid fa-xmark"></i> Tutup
       </button>
     </div>
@@ -475,13 +508,6 @@
 <!-- TOAST -->
 <div id="toast" class="toast hidden"></div>
 
-<!-- ============================================
-     FIREBASE SDK v8
-     ============================================ -->
-
-
-<!-- APP LOGIC -->
 <script src="app.js"></script>
-
 </body>
 </html>
